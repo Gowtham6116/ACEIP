@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Downloads</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Poppins;
+    padding:40px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    margin-bottom:15px;
+    border-radius:15px;
+}
+
+h1{
+    color:#60a5fa;
+}
+
+a{
+    color:#60a5fa;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📥 Download Center</h1>
+
+{% if files %}
+
+    {% for file in files %}
+
+    <div class="card">
+
+        <h3>{{ file[0] }}</h3>
+
+        <p>Date : {{ file[1] }}</p>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="card">
+
+        No downloads available.
+
+    </div>
+
+{% endif %}
+
+<br>
+
+<a href="/">⬅ Back Home</a>
+
+</body>
+</html>

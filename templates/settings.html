@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:40px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+}
+
+.title{
+font-size:40px;
+margin-bottom:30px;
+color:#60a5fa;
+}
+
+.card{
+background:#1e293b;
+padding:25px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.card h2{
+margin-bottom:20px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+padding:15px 0;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.item:last-child{
+border-bottom:none;
+}
+
+.value{
+color:#60a5fa;
+}
+
+.btn{
+display:inline-block;
+padding:12px 20px;
+background:#3b82f6;
+border-radius:12px;
+color:white;
+text-decoration:none;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">⚙️ Settings</h1>
+
+<div class="card">
+
+<h2>Account Information</h2>
+
+<div class="item">
+<span>Name</span>
+<span class="value">{{ user[0] }}</span>
+</div>
+
+<div class="item">
+<span>Email</span>
+<span class="value">{{ user[1] }}</span>
+</div>
+
+<div class="item">
+<span>Account Status</span>
+<span class="value">Active ✅</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Storage</h2>
+
+<div class="item">
+<span>Datasets</span>
+<span class="value">
+<a href="/datasets" style="color:#60a5fa;">
+View
+</a>
+</span>
+</div>
+
+<div class="item">
+<span>Downloads</span>
+<span class="value">
+<a href="/downloads" style="color:#60a5fa;">
+View
+</a>
+</span>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Security</h2>
+
+<div class="item">
+<span>Password</span>
+<span class="value">Protected 🔒</span>
+</div>
+
+<div class="item">
+<span>Logout</span>
+<span class="value">
+<a href="/logout" style="color:#ef4444;">
+Logout
+</a>
+</span>
+</div>
+
+</div>
+
+<a class="btn" href="/">
+⬅ Back Dashboard
+</a>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Analysis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+    body{
+        background:#0f172a;
+        color:white;
+        font-family:'Poppins',sans-serif;
+        padding:30px;
+    }
+
+    .card{
+        background:#1e293b;
+        padding:25px;
+        border-radius:20px;
+        margin-bottom:20px;
+    }
+
+    h1{
+        margin-bottom:20px;
+    }
+
+    a{
+        color:#60a5fa;
+        text-decoration:none;
+    }
+
+    li{
+        margin:8px 0;
+    }
+
+    </style>
+
+</head>
+<body>
+
+<a href="/analytics">⬅ Back to Analytics</a>
+
+<h1>🥧 Category Analysis</h1>
+
+<div class="card">
+
+    <h2>Categorical Columns</h2>
+
+    {% if columns %}
+
+<ul>
+{% for col in columns %}
+<li>{{ col }}</li>
+{% endfor %}
+</ul>
+
+{% else %}
+
+<p>No categorical columns found in this dataset.</p>
+
+{% endif %}
+</div>
+
+<div class="card">
+
+    <h2>Category Distribution</h2>
+
+    {% if chart %}
+
+        {{ chart|safe }}
+
+    {% else %}
+
+        <p>No category chart available.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

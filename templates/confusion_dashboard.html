@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Confusion Matrix</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+
+background:#071330;
+
+font-family:Poppins;
+
+color:white;
+
+padding:40px;
+
+}
+
+h1{
+
+font-size:55px;
+
+margin-bottom:40px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+
+margin-bottom:40px;
+
+}
+
+.card{
+
+background:#1e293b;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+.metric{
+
+font-size:60px;
+
+font-weight:bold;
+
+color:#60a5fa;
+
+}
+
+.label{
+
+font-size:22px;
+
+margin-top:15px;
+
+}
+
+.image{
+
+background:#1e293b;
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+.image img{
+
+width:100%;
+
+border-radius:15px;
+
+background:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+
+📉 Confusion Matrix Dashboard
+
+</h1>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="metric">
+
+{{ tp }}
+
+</div>
+
+<div class="label">
+
+True Positive
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="metric">
+
+{{ tn }}
+
+</div>
+
+<div class="label">
+
+True Negative
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="metric">
+
+{{ fp }}
+
+</div>
+
+<div class="label">
+
+False Positive
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="metric">
+
+{{ fn }}
+
+</div>
+
+<div class="label">
+
+False Negative
+
+</div>
+
+</div>
+
+</div>
+
+<div class="image">
+
+<h2>
+
+Heatmap
+
+</h2>
+
+<br>
+
+<img
+src="/static/confusion_matrix.png">
+
+</div>
+
+</body>
+
+</html>

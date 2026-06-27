@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Missing Values Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    padding:30px;
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+th{
+    color:#60a5fa;
+}
+
+.zero{
+    color:#22c55e;
+}
+
+.warning{
+    color:#ef4444;
+}
+
+a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="/analytics">⬅ Back to Analytics</a>
+
+<br><br>
+
+<h1>⚠ Missing Values Analysis</h1>
+
+<div class="card">
+
+<h2>Total Missing Values</h2>
+
+<br>
+
+<h1>{{ total_missing }}</h1>
+
+</div>
+
+<div class="card">
+
+<h2>Column-wise Missing Values</h2>
+
+<br>
+
+<table>
+
+<tr>
+<th>Column</th>
+<th>Missing Count</th>
+<th>Missing %</th>
+</tr>
+
+{% for item in missing_data %}
+
+<tr>
+
+<td>{{ item.column }}</td>
+
+<td class="{% if item.count > 0 %}warning{% else %}zero{% endif %}">
+    {{ item.count }}
+</td>
+
+<td>{{ item.percent }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

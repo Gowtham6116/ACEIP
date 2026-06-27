@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Insights</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    padding:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+li{
+    margin:12px 0;
+}
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    border-left:5px solid #3b82f6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🤖 AI Insights</h1>
+
+<div class="card">
+
+<div class="kpi-grid">
+
+{% for insight in insights %}
+
+<div class="card">
+
+<h3>🔍 AI Finding</h3>
+
+<br>
+
+<p>{{ insight }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

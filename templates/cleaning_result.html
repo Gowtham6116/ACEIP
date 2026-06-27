@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cleaning Complete</title>
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Poppins;
+    padding:40px;
+}
+
+.card{
+    max-width:800px;
+    margin:auto;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+}
+
+.stat{
+    background:#0f172a;
+    padding:20px;
+    margin:15px 0;
+    border-radius:12px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:15px 25px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🧹 Dataset Cleaned Successfully</h1>
+
+<div class="stat">
+Original Rows : {{ original_rows }}
+</div>
+
+<div class="stat">
+Duplicates Removed : {{ duplicates_removed }}
+</div>
+
+<div class="stat">
+Final Rows : {{ final_rows }}
+</div>
+
+<a href="/download_cleaned" class="btn">
+📥 Download Clean Dataset
+</a>
+
+</div>
+
+</body>
+</html>

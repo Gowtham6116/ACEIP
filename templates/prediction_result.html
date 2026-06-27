@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<h1 class="title">
+📊 Prediction Dashboard
+</h1>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#071330;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    padding:40px;
+}
+
+.title{
+    font-size:60px;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1e293b;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 30px rgba(96,165,250,0.4);
+}
+
+.metric{
+    font-size:65px;
+    color:#60a5fa;
+    font-weight:700;
+}
+
+.card p{
+    margin-top:10px;
+    font-size:22px;
+}
+
+/* Graph Section */
+
+.graph-card{
+
+    width:95%;
+
+    margin:50px auto;
+
+    background:#1e293b;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    text-align:center;
+}
+
+.graph-card h2{
+
+    font-size:35px;
+
+    margin-bottom:30px;
+
+    color:white;
+}
+
+.graph-img{
+
+    width:100%;
+
+    height:auto;
+
+    border-radius:15px;
+
+    background:white;
+}
+
+/* Download Button */
+
+.download-section{
+    text-align:center;
+    margin-top:40px;
+}
+
+.download-btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:25px 80px;
+    border-radius:20px;
+    background:#22c55e;
+    color:white;
+    font-size:32px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.download-btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 30px rgba(34,197,94,0.5);
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="grid">
+
+    <div class="card">
+        <div class="metric">{{ total }}</div>
+        <p>Total Predictions</p>
+    </div>
+
+    <div class="card">
+        <div class="metric">{{ avg }}</div>
+        <p>Average Prediction</p>
+    </div>
+
+    <div class="card">
+        <div class="metric">{{ minimum }}</div>
+        <p>Minimum Prediction</p>
+    </div>
+
+    <div class="card">
+        <div class="metric">{{ maximum }}</div>
+        <p>Maximum Prediction</p>
+    </div>
+
+</div>
+
+<!-- Graph Section -->
+
+<div class="graph-card">
+
+    <h2>📊 Prediction Distribution</h2>
+
+    <img
+        src="/static/prediction_distribution.png"
+        class="graph-img">
+
+</div>
+
+<!-- Download Button -->
+
+<div class="download-section">
+
+    <a href="/download_predictions"
+       class="download-btn">
+
+       📥 Download Predictions CSV
+
+    </a>
+
+</div>
+
+<div class="graph-card">
+
+    <h2>🤖 AI Insights</h2>
+
+    <ul style="text-align:left; font-size:20px;">
+
+        {% for insight in insights %}
+
+        <li>{{ insight }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+</body>
+
+</html>

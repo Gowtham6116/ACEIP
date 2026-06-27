@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Numerical Analysis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    padding:30px;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+}
+
+th{
+    background:#2563eb;
+}
+
+tr:nth-child(even){
+    background:#334155;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📈 Numerical Analysis</h1>
+
+<table>
+
+<tr>
+
+<th>Column</th>
+
+<th>Mean</th>
+
+<th>Median</th>
+
+<th>Min</th>
+
+<th>Max</th>
+
+<th>Std</th>
+
+</tr>
+
+{% for row in stats %}
+
+<tr>
+
+<td>{{ row.column }}</td>
+
+<td>{{ row.mean }}</td>
+
+<td>{{ row.median }}</td>
+
+<td>{{ row.min }}</td>
+
+<td>{{ row.max }}</td>
+
+<td>{{ row.std }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

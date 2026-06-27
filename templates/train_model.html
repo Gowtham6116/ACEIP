@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>ACEIP AI Data Scientist</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0f172a;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.card{
+
+width:100%;
+max-width:900px;
+
+background:#1e293b;
+
+padding:40px;
+
+border-radius:25px;
+
+box-shadow:
+0 0 50px rgba(59,130,246,.15);
+
+}
+
+.title{
+
+font-size:42px;
+
+font-weight:700;
+
+color:#60a5fa;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+}
+
+.section{
+
+margin-bottom:25px;
+
+}
+
+label{
+
+display:block;
+
+margin-bottom:10px;
+
+font-size:18px;
+
+font-weight:600;
+
+color:white;
+
+}
+
+select{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:15px;
+
+background:#0f172a;
+
+color:white;
+
+font-size:16px;
+
+outline:none;
+
+}
+
+.algorithm-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(2,1fr);
+
+gap:15px;
+
+margin-top:10px;
+
+}
+
+.algorithm-grid select{
+
+height:60px;
+
+}
+
+.btn{
+
+width:100%;
+
+padding:18px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:20px;
+
+font-weight:600;
+
+cursor:pointer;
+
+background:
+linear-gradient(
+135deg,
+#2563eb,
+#7c3aed
+);
+
+color:white;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-3px);
+
+box-shadow:
+0 10px 25px rgba(59,130,246,.35);
+
+}
+
+.info{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:15px;
+
+margin-top:30px;
+
+}
+
+.info-card{
+
+    background:#0f172a;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    text-align:center;
+
+}
+
+.info-card h3{
+
+    color:#60a5fa;
+
+    margin-bottom:10px;
+
+}
+
+.info-card p{
+
+    color:#ffffff;
+
+    font-size:16px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="title">
+🧠 AI Data Scientist
+</div>
+
+<div class="subtitle">
+Train Machine Learning Models using your cleaned dataset
+</div>
+
+<form action="/train_model" method="POST">
+
+<div class="section">
+
+<label>
+🎯 Select Target Column
+</label>
+
+<select name="target">
+
+{% for col in columns %}
+
+<option value="{{ col }}">
+{{ col }}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+<div class="section">
+
+<label>
+🤖 Select Algorithm
+</label>
+
+<select name="algorithm">
+
+<option>Random Forest</option>
+
+<option>Decision Tree</option>
+
+<option>KNN</option>
+
+<option>Logistic Regression</option>
+
+</select>
+
+</div>
+
+<button class="btn" type="submit">
+
+🚀 Train Model
+
+</button>
+
+</form>
+
+<div class="info">
+
+<div class="info-card">
+
+<h3>🌲 Random Forest</h3>
+
+<p>High Accuracy</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🌳 Decision Tree</h3>
+
+<p>Easy Interpretation</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>🎯 KNN</h3>
+
+<p>Similarity Based</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

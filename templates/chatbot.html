@@ -1,0 +1,69 @@
+<!-- Floating Chat Button -->
+
+<div class="chat-button" onclick="toggleChat()">
+
+💬
+
+</div>
+
+
+<!-- Chat Window -->
+
+<div class="chat-box" id="chatBox">
+
+<div class="chat-header">
+
+<div>
+
+🤖 ACEIP AI Assistant
+
+</div>
+
+<div onclick="toggleChat()" style="cursor:pointer;">
+
+✕
+
+</div>
+
+</div>
+
+
+<div class="chat-messages" id="messages">
+
+<div class="bot-message">
+
+👋 Hello <b>Gowtham</b>!
+
+<br><br>
+
+I'm your AI Assistant.
+
+Ask me anything about your dataset,
+machine learning or predictions.
+
+</div>
+
+</div>
+
+
+<div class="chat-input">
+
+<input
+
+type="text"
+
+id="userInput"
+
+placeholder="Ask anything..."
+
+>
+
+<button onclick="sendMessage()">
+
+➤
+
+</button>
+
+</div>
+
+</div>

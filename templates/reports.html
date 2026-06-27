@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Reports Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+
+background:#071330;
+
+font-family:Poppins;
+
+color:white;
+
+padding:35px;
+
+}
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:35px;
+
+}
+
+.header h1{
+
+font-size:48px;
+
+}
+
+.home{
+
+background:#2563eb;
+
+padding:14px 28px;
+
+border-radius:12px;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+margin-bottom:35px;
+
+}
+
+.card{
+
+background:#1e293b;
+
+padding:30px;
+
+border-radius:20px;
+
+text-align:center;
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.icon{
+
+font-size:60px;
+
+margin-bottom:15px;
+
+}
+
+.title{
+
+font-size:24px;
+
+font-weight:bold;
+
+margin-bottom:12px;
+
+}
+
+.desc{
+
+color:#cbd5e1;
+
+margin-bottom:20px;
+
+}
+
+.download{
+
+display:inline-block;
+
+padding:12px 25px;
+
+background:#2563eb;
+
+border-radius:10px;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:600;
+
+}
+
+.section{
+
+background:#1e293b;
+
+padding:30px;
+
+border-radius:20px;
+
+margin-top:35px;
+
+}
+
+.section h2{
+
+margin-bottom:20px;
+
+font-size:32px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+th{
+
+background:#2563eb;
+
+padding:15px;
+
+}
+
+td{
+
+padding:15px;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>
+
+📄 Reports Center
+
+</h1>
+
+<a href="/" class="home">
+
+🏠 Home
+
+</a>
+
+</div>
+
+
+<div class="grid">
+
+<div class="card">
+
+<div class="icon">
+
+📊
+
+</div>
+
+<div class="title">
+
+Dataset Report
+
+</div>
+
+<div class="desc">
+
+Download dataset summary
+
+</div>
+
+<a href="/download_dataset_report"
+
+class="download">
+
+Download
+
+</a>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">
+
+🤖
+
+</div>
+
+<div class="title">
+
+Model Report
+
+</div>
+
+<div class="desc">
+
+Download trained model report
+
+</div>
+
+<a href="/download_model_report"
+
+class="download">
+
+Download
+
+</a>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">
+
+📈
+
+</div>
+
+<div class="title">
+
+Performance Report
+
+</div>
+
+<div class="desc">
+
+Accuracy, Precision, Recall
+
+</div>
+
+<a href="/download_performance"
+
+class="download">
+
+Download
+
+</a>
+
+</div>
+
+
+
+<div class="card">
+
+<div class="icon">
+
+📑
+
+</div>
+
+<div class="title">
+
+Business Report
+
+</div>
+
+<div class="desc">
+
+Customer business insights
+
+</div>
+
+<a href="/download_business"
+
+class="download">
+
+Download
+
+</a>
+
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>
+
+Generated Reports
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>
+
+Report
+
+</th>
+
+<th>
+
+Status
+
+</th>
+
+<th>
+
+Format
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+Dataset Report
+
+</td>
+
+<td>
+
+Ready
+
+</td>
+
+<td>
+
+CSV
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Model Report
+
+</td>
+
+<td>
+
+Ready
+
+</td>
+
+<td>
+
+PKL
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Performance Report
+
+</td>
+
+<td>
+
+Ready
+
+</td>
+
+<td>
+
+TXT
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Business Report
+
+</td>
+
+<td>
+
+Ready
+
+</td>
+
+<td>
+
+CSV
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+{% include 'chatbot.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

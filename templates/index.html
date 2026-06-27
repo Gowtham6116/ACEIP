@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACEIP - AI Customer Experience Intelligence Platform</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Mobile/Gmail Style Menu -->
+
+    <div class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+
+    <div class="logo-icon">🤖</div>
+
+    <h2>ACEIP</h2>
+
+    <p>AI Customer Intelligence</p>
+
+</div>
+    <div class="menu">
+
+        <a href="/" class="menu-item active">
+            <span>🏠</span>
+            Dashboard
+        </a>
+
+        <a href="/dashboard" class="menu-item">
+            <span>📊</span>
+            AI Data Analyst
+        </a>
+
+        <a href="/analytics" class="menu-item">
+            <span>📈</span>
+            Analytics Explorer
+        </a>
+
+        <a href="/data_scientist" class="menu-item">
+            <span>🧠</span>
+            AI Data Scientist
+        </a>
+
+        <a href="/prediction" class="menu-item">
+            <span>🎯</span>
+            Prediction Engine
+        </a>
+
+        <a href="/business_advisor" class="menu-item">
+            <span>💡</span>
+            Business Advisor
+        </a>
+
+        <a href="/reports" class="menu-item">
+            <span>📄</span>
+            Reports
+        </a>
+
+        <a href="/settings" class="menu-item">
+            <span>⚙️</span>
+            Settings
+        </a>
+
+    </div>
+
+    <div class="bottom">
+
+        <div class="profile">
+
+            👤 Gowtham
+
+        </div>
+
+        <a href="/logout" class="logout">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+        </ul>
+
+    </div>
+
+    <!-- Overlay -->
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Navbar -->
+
+   <nav>
+
+    <div class="menu-btn" id="menuBtn">
+        ☰
+    </div>
+
+    <div class="logo">
+        ACEIP
+    </div>
+
+   <div class="profile-menu">
+
+    <div id="profileBtn">
+        👤 {{ user_name }}
+    </div>
+
+    <div class="dropdown" id="profileDropdown">
+
+        <a href="/profile">My Profile</a>
+        <a href="/datasets">My Datasets</a>
+        <a href="/downloads">Downloads</a>
+        <a href="/logout">Logout</a>
+
+    </div>
+
+
+    </div>
+
+</nav>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            AI Customer Experience
+            <br>
+            Intelligence Platform
+        </h1>
+
+        <p>
+            Transform Retail Data Into
+            Actionable Business Intelligence
+        </p>
+
+        <br>
+
+        <h2 class="welcome-user">
+            Welcome, {{ user_name }} 👋
+        </h2>
+
+        <p class="welcome-text">
+            Ready to analyze your data with ACEIP?
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- Data Source Selection -->
+
+    <section class="cards-section">
+
+        <div class="card">
+
+            <div class="card-icon">🔗</div>
+
+            <h2>Connect Platform</h2>
+
+            <p>
+                Connect Instamart, Blinkit,
+                Zepto, Shop Websites,
+                Customer Support Systems
+                and Return Management Platforms.
+            </p>
+
+            <a href="/platforms">
+                <button>
+                    Connect Now
+                </button>
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-icon">📂</div>
+
+            <h2>Upload Demo Dataset</h2>
+
+            <p>
+                Upload CSV, Excel files
+                or use sample datasets
+                to explore ACEIP features.
+            </p>
+
+            <a href="/upload">
+                <button>
+                    Upload Dataset
+                </button>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Stats Section -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>12,450+</h3>
+            <p>Customers Analyzed</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>1,204</h3>
+            <p>Risk Customers</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>₹12.4L</h3>
+            <p>Revenue Protected</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>32,100</h3>
+            <p>Predictions Generated</p>
+        </div>
+
+    </section>
+    
+
+    <!-- Floating AI Assistant -->
+
+    <div class="chat-button">
+
+        💬
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% include 'chatbot.html' %}
+<div class="chat-button" onclick="toggleChat()">
+    🤖
+</div>
+
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+        ACEIP Support Assistant
+    </div>
+
+    <div class="chat-messages" id="messages">
+
+        <div class="bot-message">
+            Hello 👋 How can I help you today?
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Ask a question..."
+        >
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

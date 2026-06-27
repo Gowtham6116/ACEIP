@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Platform | ACEIP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            min-height:100vh;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            padding:50px 0;
+        }
+
+        .back-btn{
+            text-decoration:none;
+            color:#60a5fa;
+            font-size:18px;
+        }
+
+        .title{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .title h1{
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        .title p{
+            color:#94a3b8;
+        }
+
+        .platform-grid{
+            margin-top:60px;
+
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .platform-card{
+            background:#1e293b;
+            border-radius:20px;
+            padding:35px;
+            cursor:pointer;
+            transition:0.3s;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .platform-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 0 25px rgba(59,130,246,0.4);
+        }
+
+        .icon{
+            font-size:50px;
+            margin-bottom:20px;
+        }
+
+        .platform-card h2{
+            margin-bottom:15px;
+        }
+
+        .platform-card p{
+            color:#94a3b8;
+            line-height:1.6;
+        }
+
+        /* Popup */
+
+        .popup{
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            width:400px;
+
+            background:#1e293b;
+            padding:30px;
+
+            border-radius:20px;
+
+            display:none;
+
+            z-index:1000;
+        }
+
+        .popup h2{
+            margin-bottom:15px;
+        }
+
+        .popup p{
+            color:#94a3b8;
+            margin-bottom:20px;
+        }
+
+        .popup button{
+            padding:12px 20px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            margin-right:10px;
+        }
+
+        .connect-btn{
+            background:#3b82f6;
+            color:white;
+        }
+
+        .cancel-btn{
+            background:#334155;
+            color:white;
+        }
+
+        .overlay{
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,0.6);
+            display:none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-btn">← Back to Home</a>
+
+    <div class="title">
+
+        <h1>Choose Your Data Source</h1>
+
+        <p>
+            Connect your business platforms and unlock AI-powered insights.
+        </p>
+
+    </div>
+
+    <div class="platform-grid">
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">🛒</div>
+            <h2>Instamart</h2>
+            <p>Connect Instamart order and customer data.</p>
+        </div>
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">⚡</div>
+            <h2>Blinkit</h2>
+            <p>Analyze customer behavior from Blinkit.</p>
+        </div>
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">🚚</div>
+            <h2>Zepto</h2>
+            <p>Import delivery and order analytics.</p>
+        </div>
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">🏪</div>
+            <h2>Shop Website</h2>
+            <p>Connect your online store directly.</p>
+        </div>
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">🎧</div>
+            <h2>Customer Support</h2>
+            <p>Import complaints and support records.</p>
+        </div>
+
+        <div class="platform-card" onclick="showPopup()">
+            <div class="icon">📦</div>
+            <h2>Return Management</h2>
+            <p>Track returns and refund behavior.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="popup" id="popup">
+
+    <h2>Permission Required</h2>
+
+    <p>
+        ACEIP requires access to platform data.
+        Future API integration will be connected here.
+    </p>
+
+    <button class="connect-btn">
+        Connect Platform
+    </button>
+
+    <button class="cancel-btn" onclick="closePopup()">
+        Cancel
+    </button>
+
+</div>
+
+<script>
+
+function showPopup(){
+    document.getElementById("popup").style.display="block";
+    document.getElementById("overlay").style.display="block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+    document.getElementById("overlay").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

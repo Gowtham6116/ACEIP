@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Data Cleaning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    background:#0f172a;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    padding:30px;
+}
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.number{
+    font-size:40px;
+    color:#60a5fa;
+    font-weight:bold;
+}
+
+.btn{
+    background:#3b82f6;
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:10px;
+    display:inline-block;
+    margin-top:15px;
+}
+
+h1{
+    margin-bottom:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <a href="/auto_clean">
+
+    <button class="action-btn">
+
+        🧹 Auto Clean Dataset
+
+    </button>
+
+</a>
+
+    
+
+
+<h1>🧹 Data Cleaning Workspace</h1>
+
+<div class="kpi-grid">
+
+<div class="card">
+    <div class="number">{{ rows }}</div>
+    <p>Total Records</p>
+</div>
+
+<div class="card">
+    <div class="number">{{ missing }}</div>
+    <p>Missing Values</p>
+
+    <a href="/remove_missing" class="btn">
+        Remove Missing Values
+    </a>
+</div>
+
+<div class="card">
+    <div class="number">{{ duplicates }}</div>
+    <p>Duplicate Records</p>
+
+    <a href="/remove_duplicates" class="btn">
+        Remove Duplicates
+    </a>
+</div>
+
+</div>
+
+</body>
+
+</html>

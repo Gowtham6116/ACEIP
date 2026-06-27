@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Dataset | ACEIP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            min-height:100vh;
+        }
+
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:auto;
+            padding:50px 20px;
+        }
+
+        .back-btn{
+            color:#60a5fa;
+            text-decoration:none;
+            font-size:18px;
+        }
+
+        .header{
+            text-align:center;
+            margin-top:30px;
+        }
+
+        .header h1{
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        .header p{
+            color:#94a3b8;
+        }
+
+        .upload-card{
+            margin-top:50px;
+            background:#1e293b;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .upload-card h2{
+            margin-bottom:20px;
+        }
+
+        .upload-card p{
+            color:#94a3b8;
+            margin-bottom:25px;
+        }
+
+        input[type=file]{
+            padding:12px;
+            color:white;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            background:#3b82f6;
+            color:white;
+            border:none;
+            padding:14px 25px;
+            border-radius:12px;
+            cursor:pointer;
+            font-size:16px;
+            margin:10px;
+        }
+
+        .btn:hover{
+            background:#2563eb;
+        }
+
+        .demo-card{
+            margin-top:30px;
+            background:#1e293b;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.08);
+        }
+
+        .demo-card h2{
+            margin-bottom:15px;
+        }
+
+        .demo-card p{
+            color:#94a3b8;
+            margin-bottom:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-btn">← Back to Home</a>
+
+    <div class="header">
+
+        <h1>Upload Dataset</h1>
+
+        <p>
+            Upload customer data and let ACEIP analyze it automatically.
+        </p>
+
+    </div>
+
+    <div class="upload-card">
+
+        <h2>Upload Excel or CSV File</h2>
+
+        <p>
+            Supported formats: .xlsx, .csv
+        </p>
+
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+            <input
+                type="file"
+                name="file"
+                accept=".csv,.xlsx"
+                required
+            >
+
+            <br><br>
+
+            <button class="btn" type="submit">
+                Analyze Dataset
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% include 'chatbot.html' %}
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
